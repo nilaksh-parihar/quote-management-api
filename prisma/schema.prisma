@@ -1,0 +1,37 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+enum QuoteStatus {
+  New
+  In_Review
+  Needs_Info
+  Completed
+}
+
+model QuoteRequest {
+  id             String         @id @default(uuid())
+  customer       String
+  project        String
+  status         QuoteStatus    @default(New)
+  estimatedValue Float
+  createdDate    DateTime       @default(now())
+
+  analyses AnalysisResult[]
+}
+
+model AnalysisResult {
+  id           String   @id @default(uuid())
+  quoteId      String
+  risk         String
+  confidence   Int
+  missingItems Json
+  analyzedAt   DateTime @default(now())
+
+  quote QuoteRequest @relation(fields: [quoteId], references: [id])
+}
