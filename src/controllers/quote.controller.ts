@@ -21,7 +21,10 @@ export class QuoteController {
   }
 
   async getAll(req: Request, res: Response) {
-    const quotes = await service.getAllQuotes();
+    const page = Number(req.query.page) || 1;
+    const limit = Number(req.query.limit) || 10;
+
+    const quotes = await service.getAllQuotes(page, limit);
 
     return res.json(quotes);
   }
@@ -39,7 +42,8 @@ export class QuoteController {
 
     return res.json(quote);
   }
-  async updateStatus(req: Request, res: Response) {
+async updateStatus(req: Request, res: Response) {
+  try {
     const id = req.params.id as string;
 
     const { status } = updateStatusSchema.parse(req.body);
@@ -47,5 +51,27 @@ export class QuoteController {
     const quote = await service.updateStatus(id, status);
 
     return res.json(quote);
+  } catch (error: any) {
+    return res.status(400).json({
+      message: error.message,
+    });
+  }
+}
+async analyze(req: Request, res: Response) {
+  try {
+
+    const id = req.params.id as string;
+
+    const result = await service.analyzeQuote(id);
+
+    return res.json(result);
+
+  } catch (error: any) {
+
+    return res.status(400).json({
+      message: error.message,
+    });
+
+  }
 }
 }

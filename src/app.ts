@@ -1,5 +1,7 @@
 import express from "express";
 import quoteRoutes from "./routes/quote.routes";
+import { errorHandler } from "./middleware/error.middleware";
+import { logger } from "./middleware/logger.middleware";
 
 const app = express();
 
@@ -14,3 +16,6 @@ app.get("/", (_req, res) => {
 app.use("/quotes", quoteRoutes);
 
 export default app;
+
+app.use(errorHandler);
+app.use(logger);

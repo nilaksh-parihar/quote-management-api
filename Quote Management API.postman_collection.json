@@ -1,0 +1,196 @@
+{
+  "info": {
+    "_postman_id": "57fa25a4-6fbc-4b19-aa92-507611515af6",
+    "name": "Quote Management API",
+    "description": "Backend Assignment - Quote Management API\n\nTech Stack:\n\n- Node.js\n    \n- Express\n    \n- TypeScript\n    \n- Prisma\n    \n- SQLite\n    \n\nFeatures:\n\n- CRUD APIs\n    \n- Quote Analysis\n    \n- Mock FastAPI Integration\n    \n- Pagination\n    \n- Logging Middleware",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "47953568",
+    "_collection_link": "https://go.postman.co/collection/47953568-57fa25a4-6fbc-4b19-aa92-507611515af6?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Create Quote",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"customer\": \"ABC Construction\",\r\n  \"project\": \"Office Building\",\r\n  \"estimatedValue\": 250000\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:3000/quotes",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "quotes"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "New Request",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"customer\": \"Skyline Builders\",\r\n  \"project\": \"Shopping Mall\",\r\n  \"estimatedValue\": 750000\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:3000/quotes",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "quotes"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get All Quotes",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/quotes",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "quotes"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get Quote By ID",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/quotes/eb16143e-d37c-470f-9b4d-a25b1d647aae",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "quotes",
+            "eb16143e-d37c-470f-9b4d-a25b1d647aae"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Update Quote Status",
+      "request": {
+        "method": "PATCH",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"status\": \"Completed\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:3000/quotes/eb16143e-d37c-470f-9b4d-a25b1d647aae/status",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "quotes",
+            "eb16143e-d37c-470f-9b4d-a25b1d647aae",
+            "status"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Analyze Quote",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:3000/quotes/eb16143e-d37c-470f-9b4d-a25b1d647aae/analyze",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "quotes",
+            "eb16143e-d37c-470f-9b4d-a25b1d647aae",
+            "analyze"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get Quotes (Pagination)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/quotes?page=1&limit=5",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "quotes"
+          ],
+          "query": [
+            {
+              "key": "page",
+              "value": "1"
+            },
+            {
+              "key": "limit",
+              "value": "5"
+            }
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}
